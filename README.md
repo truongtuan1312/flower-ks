@@ -1,33 +1,40 @@
-# 🌸 3D Botanical Flowers (From My Instagram Reels!)
+# 🌸 flower-ks: 3D Botanical Point-Line Flowers
 
-Hey! If you came here from my Instagram (**[@ahnaf.one1](https://www.instagram.com/toha.did)**), welcome! 🤍
+Interactive 3D flowers drawn from thousands of glowing points and fine lines, rendered in real time with WebGL. Each flower blooms open when you select it and sways gently in a soft breeze.
 
-Even if you have **never written a single line of code in your life**, you can run this on your own laptop in 2 minutes. Just follow the 3 easy steps below!
+The whole thing is a single HTML file, with no libraries and no build step.
 
----
+## 🌼 Flowers
 
-## ✨ How to Run It on Your Computer
+| # | Flower |
+|---|--------|
+| 1 | **Peony** (soft coral-pink, cupped petals, orange stamens) |
+| 2 | Lily |
+| 3 | Rose |
+| 4 | Red Spider Lily |
+| 5 | Sunflower |
+| 6 | Lavender |
+| 7 | Hydrangea |
+| 8 | Mixed Bouquet (with a peony in front) |
 
-### 1. Get VS Code & Live Server (Free)
-* Download and install **[VS Code](https://code.visualstudio.com/)** (it's a free app where people view and run code).
-* Open VS Code, click the **4 squares icon** on the far-left sidebar (Extensions), type **`Live Server`**, and click **Install**.
-  > *Why do we need this?* 3D browser graphics need a quick local preview server to run smoothly—Live Server does that for you in one click.
+## ▶️ Run it
 
-### 2. Copy & Paste the Flower Code
-* Make a new folder on your Desktop and call it `flowers`.
-* In VS Code, click **File → Open Folder** and pick that `flowers` folder.
-* Click the **New File** icon on the left sidebar and name it `index.html`.
-* Open **`botanical-point-lines.html`** here on GitHub, click the **Copy raw file** button (the little overlapping squares icon at the top-right of the code box), and paste it into your empty `index.html` file.
-* Press **`Ctrl + S`** (or **`Cmd + S`** on Mac) to save it.
+**Quickest:** open `botanical-point-lines.html` in a modern browser (Chrome, Edge, Firefox or Safari).
 
-### 3. Open It in Your Browser
-* Look at the very bottom-right corner of VS Code and click **`Go Live`**.
-* Your browser will pop open automatically and bloom the flowers right on your screen!
+**With a local server** (recommended if the page shows up blank):
 
----
+- **VS Code:** install the **Live Server** extension, open this folder, right-click `botanical-point-lines.html` and choose **Open with Live Server**.
+- **Terminal:** run `npx serve .` (or `python -m http.server`) in this folder, then open the address it prints.
 
-## 🎮 How to Play With It
-* **Change flowers:** Click the buttons at the bottom, press your **Left / Right arrow keys**, or press **`1` to `7`** on your keyboard.
-* **Move around:** Move your mouse (or drag with one finger on your phone).
-* **Zoom in & out:** Scroll your mouse wheel (or pinch with two fingers).
-* **Freeze / unfreeze the wind:** Press **`Spacebar`**.
+## 🎮 Controls
+
+- **Switch flowers:** click the buttons at the bottom, use the **← / →** arrow keys, or press **1** to **8**
+- **Look around:** move the mouse, or drag with one finger on a phone
+- **Zoom:** scroll the mouse wheel, or pinch with two fingers
+- **Pause / resume the wind:** **Space**
+
+## 🛠️ How it works
+
+Every flower is built in plain JavaScript from math-based petal surfaces. Thousands of points are scattered across each surface and shaded by a fixed light direction. Short "hair" lines along the petal edges and faint connecting lines add the sketch-like look. A WebGL vertex shader adds the blooming animation and the wind movement.
+
+To add a new flower, write a `build…Scene()` function, register it in `FLOWER_META`, and add a button to the `#ui` nav.
